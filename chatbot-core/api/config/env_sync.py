@@ -35,10 +35,10 @@ def sync_provider_env(
     unmanaged_lines: list[str] = []
     in_managed_block = False
     managed_keys = {provider.api_key_env for provider in provider_list}
-    for line in existing.splitlines():
+    for index, line in enumerate(existing.splitlines()):
         stripped = line.strip()
         if stripped == _MANAGED_START:
-            in_managed_block = True
+            in_managed_block = _MANAGED_END in map(str.strip, existing.splitlines()[index + 1 :])
             continue
         if stripped == _MANAGED_END:
             in_managed_block = False
